@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -63,7 +65,7 @@ body {
 }
 
 /* ── MAIN APP ── */
-#mainApp { display: block; }
+#mainApp { display: none; }
 
 .container {
   position: relative; z-index: 1;
@@ -491,6 +493,16 @@ tbody tr:hover { background: rgba(79,110,247,0.02); }
 
 .counting { opacity: 0.6; }
 
+
+/* LOGIN PAGE */
+#loginPage{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(240,244,255,.85);backdrop-filter:blur(18px);}
+.login-box{background:var(--surface);backdrop-filter:blur(24px);border-radius:var(--radius);padding:42px;max-width:420px;width:90%;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.95);}
+.login-title{font-size:2.5rem;font-weight:800;line-height:1;margin:12px 0}.login-title span{background:linear-gradient(135deg,#4f6ef7,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.login-sub{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;margin-bottom:24px}
+.login-input{width:100%;padding:14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:white;margin-bottom:14px}
+.login-error{display:none;color:var(--red);font-family:var(--mono);font-size:11px}.login-error.show{display:block}
+.btn-login{width:100%;padding:14px;border:none;border-radius:99px;background:linear-gradient(135deg,#4f6ef7,#7c3aed);color:#fff;font-weight:700;cursor:pointer}
+
 /* ── RESPONSIVE ── */
 
 /* Tablet */
@@ -599,7 +611,7 @@ tbody tr:hover { background: rgba(79,110,247,0.02); }
   font-size: 13px;
 }
 
-.hero-title {
+.hero-title { margin-bottom:2rem;
   font-size: clamp(2.8rem,7.5vw,5.8rem); font-weight: 800;
   line-height: 1.04; letter-spacing: -0.03em; color: var(--ink);
   margin-bottom: 1.5rem; max-width: 820px;
@@ -712,12 +724,52 @@ tbody tr:hover { background: rgba(79,110,247,0.02); }
   .hero-stats { gap: 0.6rem; margin-top: 2.5rem; }
   .hero-chip { padding: 10px 14px; min-width: 78px; }
   .hero-chip-val { font-size: 1.1rem; }
-  .hero-title { font-size: clamp(2rem, 9vw, 3.2rem); }
+  .hero-title { margin-bottom:2rem; font-size: clamp(2rem, 9vw, 3.2rem); }
   .hero-sub { font-size: 0.92rem; }
 }
+
+#loginPage{position:absolute;inset:0;display:block;background:transparent;overflow-y:auto}
+.login-overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10000;display:flex;flex-direction:column;align-items:center}
+.hero-login{display:block}
+#heroSection{display:block}
+.login-box{position:relative;z-index:10000;background:rgba(255,255,255,.88)}
+@media(max-width:768px){.login-overlay{position:relative;left:auto;top:auto;transform:none;margin:20px auto;max-width:420px}}
+
+
+@media(max-width:768px){
+.login-overlay{
+position:relative !important;
+left:auto !important;
+top:auto !important;
+transform:none !important;
+width:100%;
+padding:20px 16px 40px;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+.login-box{width:100%;max-width:420px;padding:28px;}
+.hero-title{text-align:center;font-size:clamp(2rem,9vw,3rem);}
+.hero-deco{display:none;}
+}
+
 </style>
 </head>
 <body>
+<div id="loginPage"><section class="hero hero-login"><div class="hero-deco hero-deco-l" style="opacity:1"><div class="hero-deco-card"><div class="hero-deco-ico g">✓</div><div><div class="hero-deco-lbl">Win Rate</div><div class="hero-deco-val g">68%</div></div></div></div><div class="hero-deco hero-deco-r" style="opacity:1"><div class="hero-deco-card"><div class="hero-deco-ico r">⚡</div><div><div class="hero-deco-lbl">Risk</div><div class="hero-deco-val r">2%</div></div></div></div>
+<div class="hero-deco" style="left:8%;top:65%;animation: floatL 8s ease-in-out infinite, fadeIn 0.8s 1.5s ease both;opacity:1">
+  <div class="hero-deco-card"><div class="hero-deco-ico g">🪙</div><div><div class="hero-deco-lbl">XAUUSD</div><div class="hero-deco-val g">GOLD</div></div></div>
+</div>
+<div class="hero-deco" style="right:10%;top:20%;animation: floatR 7s ease-in-out infinite, fadeIn 0.8s 1.7s ease both;opacity:1">
+  <div class="hero-deco-card"><div class="hero-deco-ico g">💶</div><div><div class="hero-deco-lbl">EURUSD</div><div class="hero-deco-val g">FOREX</div></div></div>
+</div>
+<div class="hero-deco" style="left:20%;top:15%;animation: floatL 9s ease-in-out infinite, fadeIn 0.8s 1.9s ease both;opacity:1">
+  <div class="hero-deco-card"><div class="hero-deco-ico r">₿</div><div><div class="hero-deco-lbl">BTCUSDT</div><div class="hero-deco-val r">CRYPTO</div></div></div>
+</div>
+<div class="hero-deco" style="right:22%;top:70%;animation: floatR 6s ease-in-out infinite, fadeIn 0.8s 2.1s ease both;opacity:1">
+  <div class="hero-deco-card"><div class="hero-deco-ico g">📈</div><div><div class="hero-deco-lbl">NASDAQ</div><div class="hero-deco-val g">INDEX</div></div></div>
+</div>
+</section><div class="login-overlay"><h1 class="hero-title">Trade With <span class="grad-anim">Precision</span></h1><div class="login-box"><div class="header-badge">SECURE ACCESS</div><h2 class="login-title">RISK<br><span>CALCULATOR</span></h2><p class="login-sub">ENTER PASSWORD TO CONTINUE</p><input type="password" id="loginPassword" class="login-input" placeholder="Password" onkeydown="if(event.key==='Enter') doLogin()"><div id="loginError" class="login-error">Incorrect password.</div><button class="btn-login" onclick="doLogin()">UNLOCK ACCESS</button></div></div></div>
 
 <!-- BLOBS -->
 <div class="blob-wrap">
@@ -729,50 +781,7 @@ tbody tr:hover { background: rgba(79,110,247,0.02); }
 
 <!-- ===== HERO ===== -->
 <div id="heroSection">
-  <div class="hero">
-    <div class="hero-deco hero-deco-l">
-      <div class="hero-deco-card">
-        <div class="hero-deco-ico g">📈</div>
-        <div>
-          <div class="hero-deco-lbl">Expected Profit</div>
-          <div class="hero-deco-val g">+$3,200.00</div>
-        </div>
-      </div>
-    </div>
-    <div class="hero-deco hero-deco-r">
-      <div class="hero-deco-card">
-        <div class="hero-deco-ico r">🛡️</div>
-        <div>
-          <div class="hero-deco-lbl">Max Loss</div>
-          <div class="hero-deco-val r">-$500.00</div>
-        </div>
-      </div>
-    </div>
-    <div class="hero-tag">
-      <div class="hero-tag-dot">⚡</div>
-      Professional Risk Management Tool
-    </div>
-    <h1 class="hero-title">
-      Trade With<br>
-      <span class="grad-anim">Precision &amp; Confidence</span>
-    </h1>
-    <p class="hero-sub">
-      Calculate your exact position size, expected profit, and maximum loss before entering any trade.
-    </p>
-    <div class="hero-btns">
-      <button class="btn-hero-main" onclick="scrollToCalc()">Open Calculator →</button>
-      <button class="btn-hero-ghost" onclick="scrollToCalc()">How it works ↓</button>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-chip"><span class="hero-chip-val">∞</span><span class="hero-chip-lbl">Free</span></div>
-      <div class="hero-chip"><span class="hero-chip-val">0ms</span><span class="hero-chip-lbl">Real-time</span></div>
-      <div class="hero-chip"><span class="hero-chip-val">2</span><span class="hero-chip-lbl">Directions</span></div>
-      <div class="hero-chip"><span class="hero-chip-val">100%</span><span class="hero-chip-lbl">Accurate</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== MAIN APP ===== -->
+  <!-- ===== MAIN APP ===== -->
 <div id="mainApp">
 <div class="container" id="calcContainer">
 
@@ -1243,6 +1252,11 @@ function calculate() {
     showAlert('Risk exceeds reward on this setup. Consider adjusting your stop or target.');
   }
 }
+
+
+const CORRECT_DISPLAY='0323';
+function doLogin(){const k=document.getElementById('loginPassword').value;if(k===CORRECT_DISPLAY){loginPage.style.display='none';mainApp.style.display='block';calculate();}else{loginError.classList.add('show');}}
+function doLogout(){mainApp.style.display='none';loginPage.style.display='flex';loginPassword.value='';}
 
 // ===== INIT =====
 calculate();
